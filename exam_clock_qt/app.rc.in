@@ -1,0 +1,41 @@
+// Windows 资源：程序图标 + 版本信息
+// CMake 会把 @...@ 替换成 version.txt 里的版本号
+
+#pragma code_page(65001)
+
+#define IDI_ICON1 101
+IDI_ICON1 ICON "@CMAKE_CURRENT_SOURCE_DIR@/assets/app.ico"
+
+; 版本资源号必须是 1，Windows 的版本 API 才认（块名仍叫 VS_VERSION_INFO）
+1 VERSIONINFO
+ FILEVERSION @APP_VERSION_MAJOR@,@APP_VERSION_MINOR@,@APP_VERSION_PATCH_INT@,0
+ PRODUCTVERSION @APP_VERSION_MAJOR@,@APP_VERSION_MINOR@,@APP_VERSION_PATCH_INT@,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "相思通讯社"
+            VALUE "FileDescription", "考试时钟"
+            VALUE "FileVersion", "@APP_VERSION@"
+            VALUE "InternalName", "exam_clock_qt"
+            VALUE "LegalCopyright", "Copyright (C) 2026 相思通讯社"
+            VALUE "OriginalFilename", "exam_clock_qt.exe"
+            VALUE "ProductName", "考试时钟"
+            VALUE "ProductVersion", "@APP_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END

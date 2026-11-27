@@ -1,0 +1,73 @@
+# ============================================================
+#  考试时钟 ExamClock —— 上传忽略清单
+#  原则：只提交"人写的源文件 + 必须随仓库分发的素材"，
+#        构建产物、安装包、测试截图一律不进仓库。
+# ============================================================
+
+# ---------- 1. 编译产物（CMake / MSVC）----------
+build-msvc/
+build/
+build-*/
+out/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CMakeUserPresets.json
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+.vs/
+*.o
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.idb
+*.tlog
+
+# CMake 从 version.txt 生成到 build 目录，源码目录不应出现
+exam_clock_qt/version.h
+exam_clock_qt/app.rc
+
+# ---------- 2. 安装包与打包暂存 ----------
+# 安装包走 GitHub Releases，不进 Git 历史
+exam_clock_qt/dist/
+# packaging/app 是打包时把 exe + Qt DLL + Sounds 拷进去的暂存目录
+exam_clock_qt/packaging/app/
+*.exe
+*.msi
+*.pdb
+
+# ---------- 3. 重复素材 ----------
+# 根目录 Sounds/ 与 exam_clock_qt/Sounds/ 内容完全一致（已比对 md5），
+# 只保留 Qt 版构建实际使用的 exam_clock_qt/Sounds/
+/Sounds/
+
+# ---------- 4. Python 原型 ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---------- 5. 测试截图 / 临时日志 / 过程文件 ----------
+exam_clock_qt/_preview_*.png
+exam_clock_qt/PreviewPicture/
+exam_clock/_preview_*.png
+exam_clock_qt/exam_clock_qt.log*
+exam_clock_qt/exam_clock_input.log*
+*.log
+_b*_transcript.txt
+
+# ---------- 6. 设计稿的中间产物 ----------
+# PNG 成品保留；HTML 由 theme_mockups/build_mockups.py 生成，可随时重出
+theme_mockups/*.html
+
+# ---------- 7. 编辑器 / 系统 ----------
+.workbuddy/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

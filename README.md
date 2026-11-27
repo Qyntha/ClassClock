@@ -1,0 +1,103 @@
+# 考试时钟 ExamClock
+
+教室大屏用的考试时钟。读取 `exams.json`，每秒判断考试状态，全屏展示考试名称、科目、倒计时、进度和当天日程；
+在开考、剩 30 / 15 / 5 分钟、结束时播放铃声。附带图形化编辑器和 Windows 安装包。
+
+> 界面预览（设计稿，含三套主题）：`theme_mockups/theme_01_green.png`、`theme_02_black.png`、`theme_03_blue.png`
+
+## 功能
+
+- 全屏时钟：考试名称 / 日期 / 实时时钟 / 科目 / 状态 / 倒计时 / 进度条 / 今日安排
+- 状态机：未开考、进行中、场次间隙、全部结束，跨天考试（`23:00 - 次日 01:00`）也支持
+- 五种铃声：开考、30 分钟、15 分钟、5 分钟、结束，可逐个试听与停用
+- 五套主题：浅色、深色、青植（绿）、霓虹夜（黑）、晴空（蓝），运行时可切换
+- 考试编辑：图形化增删场次、日期选择、跨天结束
+- 暂停 / 延时：暂停冻结剩余时间并顺延；延时可按 1/2/5/10/50 分钟或自定义延长本场
+- 诊断：`exams.json` 读取失败给出 E101~E108 错误码与自查报告，日志按 1 MB 轮转
+
+## 目录结构
+
+```
+exam_clock_qt/        C++ / Qt 6 正式版（Windows）
+  mainwindow.cpp        主窗口绘制：顶栏、中部、日程条
+  scheduler.cpp         状态机、倒计时、铃声事件检测
+  examdata.cpp          exams.json 读写、错误码、日志
+  theme.h               全部配色（唯一颜色来源）
+  exameditor.cpp        考试安排编辑器
+  historydialog.cpp     历史版本面板
+  packaging/            NSIS 安装包脚本与位图
+  tools/bump_version.ps1  版本号递增
+exam_clock/           Python + Tkinter 原型（早期版本，留作布局参照）
+HandoverDocument/     交接文档（功能说明 / UI 设计规范）
+theme_mockups/        主题设计稿与生成脚本
+```
+
+## 构建（Windows / MSVC / Qt 6）
+
+需要 Visual Studio 2022、Qt 6.6+（MSVC 64 位）、CMake 3.21+。
+
+```bat
+cd exam_clock_qt
+cmake -S . -B build-msvc -DCMAKE_PREFIX_PATH=E:/Qt/6.12.0/msvc2022_64
+cmake --build build-msvc --config Release
+```
+
+运行前把 Qt 的 `bin` 加进 `PATH`：
+
+```bat
+set PATH=E:\Qt\6.12.0\msvc2022_64\bin;%PATH%
+build-msvc\Release\exam_clock_qt.exe
+```
+
+自检（不启动界面，输出 14 项状态机检查，退出码 = 失败数）：
+
+```bat
+build-msvc\Release\exam_clock_qt.exe --selftest
+```
+
+打包安装包需要 NSIS 3.x：
+
+```bat
+cmake --build build-msvc --config Release
+copy build-msvc\Release\exam_clock_qt.exe packaging\app\
+copy exams.json packaging\app\
+copy Sounds\* packaging\app\Sounds\
+makensis packaging\installer.nsi
+```
+
+## 数据文件
+
+`exams.json` 与 exe 放在同一目录（也支持当前工作目录）。格式：
+
+```json
+{
+  "exam_name": "2026年期末考试",
+  "theme": "green",
+  "ringtone": { "start": "Sounds/开始答题-1.5s响铃.wav", "disabled": [] },
+  "exams": [
+    { "subject": "语文", "start": "2026-06-07 09:00", "end": "2026-06-07 11:00" }
+  ]
+}
+```
+
+`theme` 可选 `light` / `dark` / `green` / `black` / `blue`，非法值回落 `light`。
+
+## 下载
+
+安装包见 [Releases](../../releases) 页，`考试时钟_Setup_x.y.zzz.exe`，按当前用户安装，
+不需要管理员权限，重装与卸载默认保留 `exams.json`。
+
+## 文档
+
+- `HandoverDocument/Main_dsh.md` —— 功能、构建、安装包、踩坑记录
+- `HandoverDocument/UI_wkb.md` —— 版式坐标、配色规范、各状态的视觉规则
+
+## 版本号规则
+
+`exam_clock_qt/version.txt` 是唯一来源，CMake 读取后生成 `version.h` 与 `app.rc`。
+
+- 小改动：第三位 +1（`1.1.004` → `1.1.005`）
+- 累计 10 次小改动：第二位 +1、第三位归零
+- 重大调整：第一位 +1
+
+用 `exam_clock_qt/tools/bump_version.ps1` 递增，不要手改其它位置。

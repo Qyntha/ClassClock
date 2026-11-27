@@ -1,0 +1,38 @@
+{
+    "exam_name": "6789年期末考试",
+    "exams": [
+        {
+            "end": "2026-11-10 21:30",
+            "start": "2026-11-10 21:20",
+            "subject": "体育"
+        },
+        {
+            "end": "2026-11-10 21:45",
+            "start": "2026-11-10 21:40",
+            "subject": "英语"
+        },
+        {
+            "end": "2026-11-10 22:00",
+            "start": "2026-11-10 21:50",
+            "subject": "物理"
+        },
+        {
+            "end": "2026-11-10 22:10",
+            "start": "2026-11-10 22:05",
+            "subject": "语文"
+        },
+        {
+            "end": "2026-11-10 22:20",
+            "start": "2026-11-10 22:15",
+            "subject": "数学"
+        }
+    ],
+    "ringtone": {
+        "end": "D:/he.9/code_file/ExamTimer/exam_clock_qt/Sounds/考试结束-完整-1.5s响铃.wav",
+        "start": "D:/he.9/code_file/ExamTimer/exam_clock_qt/Sounds/开始答题-1.5s响铃.wav",
+        "warning15": "D:/he.9/code_file/ExamTimer/exam_clock_qt/Sounds/还有15分钟-有嘟声.wav",
+        "warning30": "D:/he.9/code_file/ExamTimer/exam_clock_qt/Sounds/还有30分钟-有嘟声.wav",
+        "warning5": "D:/he.9/code_file/ExamTimer/exam_clock_qt/Sounds/还有5分钟-有嘟声.wav"
+    },
+    "theme": "light"
+}

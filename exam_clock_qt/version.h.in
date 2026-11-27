@@ -1,0 +1,25 @@
+#pragma once
+
+// 本文件由 CMake 从 version.txt 生成，不要手改。
+//
+// 版本规则：
+//   第三位（patch）：每次小改动 +1，例如 1.0.001 -> 1.0.002
+//   第二位（minor）：积累 10 次小改动后进一，patch 归零，例如 1.0.010 -> 1.1.000
+//   第一位（major）：重大调整时进一，例如 1.1.000 -> 2.0.000
+//
+// 改版本号请用 tools/bump_version.ps1，不要直接改这个生成文件。
+
+#define APP_VERSION_STRING "@APP_VERSION@"
+
+#include <QString>
+
+namespace appversion {
+inline constexpr int major = @APP_VERSION_MAJOR@;
+inline constexpr int minor = @APP_VERSION_MINOR@;
+inline constexpr int patch = @APP_VERSION_PATCH_INT@;
+
+inline QString text()
+{
+    return QStringLiteral(APP_VERSION_STRING);
+}
+} // namespace appversion
