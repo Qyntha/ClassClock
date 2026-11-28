@@ -54,6 +54,7 @@ venv/
 
 # ---------- 5. 测试截图 / 临时日志 / 过程文件 ----------
 exam_clock_qt/_preview_*.png
+theme_mockups/_readme_preview.png
 exam_clock_qt/PreviewPicture/
 exam_clock/_preview_*.png
 exam_clock_qt/exam_clock_qt.log*
