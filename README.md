@@ -3,7 +3,9 @@
 教室大屏用的考试时钟。读取 `exams.json`，每秒判断考试状态，全屏展示考试名称、科目、倒计时、进度和当天日程；
 在开考、剩 30 / 15 / 5 分钟、结束时播放铃声。附带图形化编辑器和 Windows 安装包。
 
-> 界面预览（设计稿，含三套主题）：`theme_mockups/theme_01_green.png`、`theme_02_black.png`、`theme_03_blue.png`
+![界面设计稿 · 青植（绿）](theme_mockups/theme_01_green.png)
+
+<sub>界面设计稿 · 青植（绿）。另外两套主题见 [theme_mockups](theme_mockups)：霓虹夜（黑）、晴空（蓝）。</sub>
 
 ## 功能
 
