@@ -45,7 +45,8 @@ exam_clock_qt/packaging/app/
 # 只保留 Qt 版构建实际使用的 exam_clock_qt/Sounds/
 /Sounds/
 
-# ---------- 4. Python 原型 ----------
+# ---------- 4. Python 原型（已从仓库移除，本地保留）----------
+/exam_clock/
 __pycache__/
 *.py[cod]
 .venv/

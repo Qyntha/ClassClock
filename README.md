@@ -29,7 +29,6 @@ exam_clock_qt/        C++ / Qt 6 正式版（Windows）
   historydialog.cpp     历史版本面板
   packaging/            NSIS 安装包脚本与位图
   tools/bump_version.ps1  版本号递增
-exam_clock/           Python + Tkinter 原型（早期版本，留作布局参照）
 HandoverDocument/     交接文档（功能说明 / UI 设计规范）
 theme_mockups/        主题设计稿与生成脚本
 ```
