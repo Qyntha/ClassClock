@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🕐 考试时钟 ExamClock
+# 考试时钟 ExamClock
 
 **给教室大屏用的考试倒计时 —— 全屏显示、自动响铃、可暂停可延时**
 
