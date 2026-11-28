@@ -95,16 +95,6 @@ makensis packaging\installer.nsi
 - `HandoverDocument/Main_dsh.md` —— 功能、构建、安装包、踩坑记录
 - `HandoverDocument/UI_wkb.md` —— 版式坐标、配色规范、各状态的视觉规则
 
-## 版本号规则
-
-`exam_clock_qt/version.txt` 是唯一来源，CMake 读取后生成 `version.h` 与 `app.rc`。
-
-- 小改动：第三位 +1（`1.1.004` → `1.1.005`）
-- 累计 10 次小改动：第二位 +1、第三位归零
-- 重大调整：第一位 +1
-
-用 `exam_clock_qt/tools/bump_version.ps1` 递增，不要手改其它位置。
-
 ## 许可证
 
 Copyright (C) 2026 Xiangsi Software
