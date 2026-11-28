@@ -84,7 +84,8 @@ makensis packaging\installer.nsi
 
 ## 下载
 
-安装包见 [Releases](../../releases) 页，`考试时钟_Setup_x.y.zzz.exe`，按当前用户安装，
+安装包见 [Releases](../../releases) 页，文件名 `ExamClock_Setup_x.y.zzz.exe`
+（本地打包出来是中文名 `考试时钟_Setup_x.y.zzz.exe`，内容相同），按当前用户安装，
 不需要管理员权限，重装与卸载默认保留 `exams.json`。
 
 ## 文档
