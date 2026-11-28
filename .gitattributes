@@ -9,3 +9,6 @@
 *.bmp  binary
 *.exe  binary
 *.dll  binary
+
+# 许可证保持原始 LF，避免换行被改写
+LICENSE text eol=lf
