@@ -101,3 +101,23 @@ makensis packaging\installer.nsi
 - 重大调整：第一位 +1
 
 用 `exam_clock_qt/tools/bump_version.ps1` 递增，不要手改其它位置。
+
+## 许可证
+
+Copyright (C) 2026 Xihe
+
+本程序是自由软件：你可以依据自由软件基金会发布的 **GNU 通用公共许可证第 3 版**（或你选择的任何更新版本）
+的条款重新分发和/或修改它。许可证全文见 [LICENSE](LICENSE)。
+
+本程序基于「有用」的期望分发，但不提供任何担保，甚至不包含适销性或特定用途适用性的默示担保，
+详见 GNU 通用公共许可证。
+
+你应该已随本程序收到一份 GNU 通用公共许可证；如果没有，见 <https://www.gnu.org/licenses/>。
+
+SPDX-License-Identifier: `GPL-3.0-or-later`
+
+**关于分发**：Releases 里的安装包（含 exe 与 `Sounds/` 铃声）与本源码仓库一一对应，
+符合 GPLv3 关于「随二进制提供对应源程序」的要求。程序动态链接 Qt（LGPLv3 / GPLv3 双许可），
+动态链接方式符合 Qt 的许可条件。
+
+**二次开发**：如果你修改后分发（包括发布安装包），需要同样以 GPLv3 开放源程序。
