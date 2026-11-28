@@ -1,11 +1,27 @@
-# 考试时钟 ExamClock
+<div align="center">
+
+# 🕐 考试时钟 ExamClock
+
+**给教室大屏用的考试倒计时 —— 全屏显示、自动响铃、可暂停可延时**
+
+[![Stars](https://img.shields.io/github/stars/Qyntha/ClassClock?style=flat-square&label=Stars&color=blue)](https://github.com/Qyntha/ClassClock/stargazers)
+[![Release](https://img.shields.io/github/v/release/Qyntha/ClassClock?style=flat-square&label=%E6%AD%A3%E5%BC%8F%E7%89%88&color=green)](https://github.com/Qyntha/ClassClock/releases)
+[![Downloads](https://img.shields.io/github/downloads/Qyntha/ClassClock/total?style=flat-square&label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=orange)](https://github.com/Qyntha/ClassClock/releases)
+[![License](https://img.shields.io/github/license/Qyntha/ClassClock?style=flat-square&label=License&color=blue)](LICENSE)
+[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=flat-square)](https://github.com/Qyntha/ClassClock/releases)
+
+<img src="theme_mockups/theme_01_green.png" width="900" alt="界面设计稿 · 青植（绿）">
+
+<sub>界面设计稿 · 青植（绿）。另外两套主题见 [theme_mockups](theme_mockups)：霓虹夜（黑）、晴空（蓝）。</sub>
+
+</div>
+
+> [!WARNING]
+> 使用前请先点工具栏「⚙ 编辑考试安排」，把 `exams.json` 里的示例考试换成真实安排。
+> 否则开考、倒计时、铃声都会按示例数据（2026-06-07）触发。
 
 教室大屏用的考试时钟。读取 `exams.json`，每秒判断考试状态，全屏展示考试名称、科目、倒计时、进度和当天日程；
 在开考、剩 30 / 15 / 5 分钟、结束时播放铃声。附带图形化编辑器和 Windows 安装包。
-
-![界面设计稿 · 青植（绿）](theme_mockups/theme_01_green.png)
-
-<sub>界面设计稿 · 青植（绿）。另外两套主题见 [theme_mockups](theme_mockups)：霓虹夜（黑）、晴空（蓝）。</sub>
 
 ## 功能
 
