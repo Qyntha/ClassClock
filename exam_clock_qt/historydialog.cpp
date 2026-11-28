@@ -315,7 +315,7 @@ void HistoryDialog::buildUi()
     header->addLayout(titles);
     header->addStretch();
 
-    auto *topClose = new QPushButton(QStringLiteral("✕"), this);
+    auto *topClose = new QPushButton(QStringLiteral("×"), this);
     topClose->setFixedSize(44, 44);
     topClose->setCursor(Qt::PointingHandCursor);
     topClose->setStyleSheet(QStringLiteral(

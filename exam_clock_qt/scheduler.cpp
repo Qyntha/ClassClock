@@ -68,15 +68,12 @@ QVector<ScheduleRow> buildScheduleRows(const QVector<Exam> &exams, const QDateTi
     for (const Exam &exam : exams) {
         ScheduleRow row;
         if (exam.end <= now) {
-            row.icon = QStringLiteral("✓");
             row.countdown = QStringLiteral("已结束");
             row.state = QStringLiteral("done");
         } else if (exam.start <= now) {
-            row.icon = QStringLiteral("▶");
             row.countdown = QStringLiteral("剩余 ") + formatCn(secondsCeil(now, exam.end));
             row.state = QStringLiteral("now");
         } else {
-            row.icon = QStringLiteral("○");
             row.countdown = QStringLiteral("距开考 ") + formatCn(secondsCeil(now, exam.start));
             row.state = QStringLiteral("todo");
         }

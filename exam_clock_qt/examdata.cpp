@@ -500,7 +500,7 @@ QString buildDiagnosticText(const ExamFile &file)
     }
 
     if (!file.info.suspicious.isEmpty()) {
-        lines << QString() << QStringLiteral("⚠ 同目录里名字相近的文件（很可能是扩展名问题）：");
+        lines << QString() << QStringLiteral("同目录里名字相近的文件（很可能是扩展名问题）：");
         for (const QString &item : file.info.suspicious)
             lines << QStringLiteral("    %1").arg(item);
         lines << QStringLiteral("    Windows 默认隐藏扩展名，exams.json 可能实际叫 exams.json.txt");

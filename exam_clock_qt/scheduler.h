@@ -21,7 +21,6 @@ QString stateName(State state);
 
 // 底部日程列表的一行
 struct ScheduleRow {
-    QString icon;        // ✓ / ▶ / ○
     QString subject;
     QString timeRange;   // 08:00 - 08:45 / 23:00 - 次日 01:00
     QString countdown;   // 已结束 / 剩余 1小时24分 / 距开考 3小时55分

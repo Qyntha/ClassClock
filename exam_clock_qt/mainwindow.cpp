@@ -22,6 +22,7 @@
 #include <QMessageBox>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPainterPath>
 #include <QPushButton>
 #include <QRadialGradient>
 #include <QResizeEvent>
@@ -223,8 +224,8 @@ void MainWindow::updatePauseUi()
 
     if (m_pauseButton->isEnabled() != canPause)
         m_pauseButton->setEnabled(canPause);
-    const QString buttonText = m_paused ? QStringLiteral("▶ 继续")
-                                        : QStringLiteral("⏸ 暂停");
+    const QString buttonText = m_paused ? QStringLiteral("继续")
+                                        : QStringLiteral("暂停");
     if (m_pauseButton->text() != buttonText)
         m_pauseButton->setText(buttonText);
     if (m_pausePill->isVisible() != m_paused)
@@ -552,12 +553,12 @@ void MainWindow::updateExtendUi()
     if (nextIndex >= 0) {
         const Exam &next = m_exams.at(nextIndex);
         if (next.start < exam.end) {
-            warning = QStringLiteral("⚠ 延时后将与下一场「%1 %2」重叠")
+            warning = QStringLiteral("延时后将与下一场「%1 %2」重叠")
                           .arg(next.subject, next.start.toString(QStringLiteral("HH:mm")));
         } else {
             const qint64 gapSeconds = exam.end.secsTo(next.start);
             if (gapSeconds < 30 * 60) {
-                warning = QStringLiteral("⚠ 距下一场「%1 %2」仅剩 %3 分钟")
+                warning = QStringLiteral("距下一场「%1 %2」仅剩 %3 分钟")
                               .arg(next.subject, next.start.toString(QStringLiteral("HH:mm")))
                               .arg(std::max<qint64>(0, gapSeconds / 60));
             }
@@ -1018,7 +1019,7 @@ void MainWindow::buildToolBar()
     layout->setContentsMargins(12, 5, 12, 5);
     layout->setSpacing(10);
 
-    auto *editButton = new QPushButton(QStringLiteral("⚙ 编辑考试安排"), m_toolBar);
+    auto *editButton = new QPushButton(QStringLiteral("编辑考试安排"), m_toolBar);
     editButton->setShortcut(QKeySequence(QStringLiteral("Ctrl+E")));
     editButton->setCursor(Qt::PointingHandCursor);
     editButton->setMinimumHeight(30);
@@ -1077,7 +1078,7 @@ void MainWindow::buildToolBar()
     pillLayout->addWidget(pauseText);
     pillLayout->addWidget(m_pausePillTime);
 
-    m_pauseButton = new QPushButton(QStringLiteral("⏸ 暂停"), m_toolBar);
+    m_pauseButton = new QPushButton(QStringLiteral("暂停"), m_toolBar);
     m_pauseButton->setCursor(Qt::PointingHandCursor);
     m_pauseButton->setFixedWidth(92);
     m_pauseButton->setMinimumHeight(30);
@@ -1415,7 +1416,7 @@ void MainWindow::drawTopBar(QPainter &painter)
         const double maxErrorWidth =
             std::min(S(720), std::max(S(160), (clockLeft - left - 2 * gap) * 0.55));
         const QString errorText = errorMetrics.elidedText(
-            QStringLiteral("⚠ ") + m_data.errorText, Qt::ElideRight, maxErrorWidth);
+            m_data.errorText, Qt::ElideRight, maxErrorWidth);
         const double errorWidth = errorMetrics.horizontalAdvance(errorText);
         drawText(painter, errorText, clockLeft - gap, y, errorFont,
                  m_theme->status_urgent, Qt::AlignRight);
@@ -1652,6 +1653,46 @@ void MainWindow::drawMain(QPainter &painter)
     }
 }
 
+// 日程行左侧的状态标记。全部用几何图形绘制，不依赖字体里的符号字符，
+// 换机器/换字体时外观不会变。
+void MainWindow::drawScheduleMark(QPainter &painter, const QString &state,
+                                  double cx, double cy, const QColor &color) const
+{
+    painter.save();
+    painter.setRenderHint(QPainter::Antialiasing, true);
+
+    if (state == QLatin1String("done")) {
+        // 已结束：对勾，两段折线，圆头
+        QPainterPath path;
+        path.moveTo(cx - S(13), cy + S(1));
+        path.lineTo(cx - S(4), cy + S(10));
+        path.lineTo(cx + S(14), cy - S(11));
+        QPen pen(color, std::max(1.0, S(4.5)));
+        pen.setCapStyle(Qt::RoundCap);
+        pen.setJoinStyle(Qt::RoundJoin);
+        painter.setPen(pen);
+        painter.setBrush(Qt::NoBrush);
+        painter.drawPath(path);
+    } else if (state == QLatin1String("now")) {
+        // 进行中：实心圆 + 一圈半透明光环
+        QColor halo = color;
+        halo.setAlpha(48);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(halo);
+        painter.drawEllipse(QPointF(cx, cy), S(15), S(15));
+        painter.setBrush(color);
+        painter.drawEllipse(QPointF(cx, cy), S(8), S(8));
+    } else {
+        // 未开始：空心圆
+        QPen pen(color, std::max(1.0, S(3.5)));
+        painter.setPen(pen);
+        painter.setBrush(Qt::NoBrush);
+        painter.drawEllipse(QPointF(cx, cy), S(9), S(9));
+    }
+
+    painter.restore();
+}
+
 void MainWindow::drawSchedule(QPainter &painter)
 {
     // 底部分区玻璃带：浅色提亮、深色压暗，让日程区与中部有层次
@@ -1730,8 +1771,7 @@ void MainWindow::drawSchedule(QPainter &painter)
         const QString timeRange =
             timeMetrics.elidedText(row.timeRange, Qt::ElideRight, timeMax);
 
-        drawText(painter, row.icon, S(180), y,
-                 uiFont(40), iconColor, Qt::AlignHCenter);
+        drawScheduleMark(painter, row.state, S(180), y, iconColor);
         drawText(painter, subject, subjectX, y,
                  rowFont, mainColor, Qt::AlignLeft);
         drawText(painter, timeRange, timeX, y,

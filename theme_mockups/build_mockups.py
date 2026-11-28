@@ -154,8 +154,8 @@ TPL = Template(r"""<!DOCTYPE html>
   .countdown.frozen { opacity:.68; }
   .pill.paused { color:$warn; border-color:$warn_border; background:$warn_soft; }
   .pill.paused i {
-    width:16px; height:18px; border-radius:0;
-    background:linear-gradient(90deg,$warn 0 36%,transparent 36% 64%,$warn 64% 100%);
+    width:22px; height:28px; border-radius:0;
+    background:linear-gradient(90deg,$warn 0 32%,transparent 32% 68%,$warn 68% 100%);
   }
   .bar.frozen { opacity:.5; }
   .bar.frozen .fill::after { display:none; }
@@ -208,8 +208,27 @@ TPL = Template(r"""<!DOCTYPE html>
     border-radius:16px; background:$row_now_bg;
     border:1px solid $row_now_border;
   }
-  .row .ico { position:absolute; left:156px; width:48px; top:50%; transform:translateY(-50%);
-              text-align:center; font-size:34px; }
+  .row .ico { position:absolute; left:156px; width:48px; height:48px; top:50%;
+              transform:translateY(-50%); text-align:center; }
+  /* 状态标记全部用几何图形画，不依赖字体里的符号字符 */
+  .row .ico::before, .row .ico::after { content:""; position:absolute; }
+  .row.done .ico::before {
+    left:50%; top:50%; width:14px; height:26px; margin:-17px 0 0 -8px;
+    border:solid currentColor; border-width:0 5px 5px 0;
+    transform:rotate(45deg);
+  }
+  .row.now .ico::after {
+    left:50%; top:50%; width:32px; height:32px; margin:-16px 0 0 -16px;
+    border-radius:50%; background:currentColor; opacity:.18;
+  }
+  .row.now .ico::before {
+    left:50%; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px;
+    border-radius:50%; background:currentColor;
+  }
+  .row.todo .ico::before {
+    left:50%; top:50%; width:18px; height:18px; margin:-9px 0 0 -9px;
+    border-radius:50%; border:3px solid currentColor;
+  }
   .row .sub { position:absolute; left:240px; top:50%; transform:translateY(-50%);
               font-size:40px; letter-spacing:2px; }
   .row .t { position:absolute; left:760px; top:50%; transform:translateY(-50%);
@@ -272,8 +291,8 @@ $state_css
 </head>
 <body>
   <div class="toolbar">
-    <span class="btn">⚙ 编辑考试安排</span>
-    <span class="combo">$combo_text<span style="opacity:.75">▾</span></span>
+    <span class="btn">编辑考试安排</span>
+    <span class="combo">$combo_text</span>
     <span class="btn">历史版本</span>
     <span class="btn">文件诊断</span>
     <span class="right">$pause_ui</span>
@@ -313,7 +332,7 @@ HISTORY_PANEL = """<div class="scrim"></div>
       <h2>历史版本</h2>
       <p>考试时钟 · 更新记录（按时间倒序，当前版本置顶）</p>
     </div>
-    <div class="x">✕</div>
+    <div class="x">×</div>
   </div>
   <div class="list">
     <div class="entry cur">
@@ -372,10 +391,10 @@ HISTORY_PANEL = """<div class="scrim"></div>
   </div>
 </div>"""
 
-PAUSE_UI_DEFAULT = '<span class="btn">⏸ 暂停</span><span class="btn">延时</span>'
+PAUSE_UI_DEFAULT = '<span class="btn">暂停</span><span class="btn">延时</span>'
 PAUSE_UI_ON = ('<span class="pausepill">已暂停 <b>00:03:42</b></span>'
-               '<span class="btn warn">▶ 继续</span><span class="btn">延时</span>')
-PAUSE_UI_EXTEND = '<span class="btn">⏸ 暂停</span><span class="btn active">延时</span>'
+               '<span class="btn warn">继续</span><span class="btn">延时</span>')
+PAUSE_UI_EXTEND = '<span class="btn">暂停</span><span class="btn active">延时</span>'
 
 EXTEND_PANEL = """<div class="pop">
   <h3>延长本场考试</h3>
@@ -401,15 +420,15 @@ EXTEND_PANEL = """<div class="pop">
 
 RUN_ROWS_EXT = """    <div class="rows">
       <div class="row done">
-        <span class="ico">✔</span><span class="sub">数学</span>
+        <span class="ico"></span><span class="sub">数学</span>
         <span class="t">08:00 - 09:30</span><span class="cd">已结束</span>
       </div>
       <div class="row now">
-        <span class="ico">●</span><span class="sub">语文</span>
+        <span class="ico"></span><span class="sub">语文</span>
         <span class="t">09:45 - 11:51</span><span class="cd num">01:24:30</span>
       </div>
       <div class="row todo">
-        <span class="ico">○</span><span class="sub">英语</span>
+        <span class="ico"></span><span class="sub">英语</span>
         <span class="t">14:00 - 15:30</span><span class="cd num">03:33:30</span>
       </div>
     </div>"""
@@ -443,15 +462,15 @@ CLOCK_CENTER = """  <div class="subject">考试已全部结束</div>
 
 RUN_ROWS = """    <div class="rows">
       <div class="row done">
-        <span class="ico">✔</span><span class="sub">数学</span>
+        <span class="ico"></span><span class="sub">数学</span>
         <span class="t">08:00 - 09:30</span><span class="cd">已结束</span>
       </div>
       <div class="row now">
-        <span class="ico">●</span><span class="sub">语文</span>
+        <span class="ico"></span><span class="sub">语文</span>
         <span class="t">09:45 - 11:45</span><span class="cd num">01:12:36</span>
       </div>
       <div class="row todo">
-        <span class="ico">○</span><span class="sub">英语</span>
+        <span class="ico"></span><span class="sub">英语</span>
         <span class="t">14:00 - 15:30</span><span class="cd num">03:36:15</span>
       </div>
     </div>"""
@@ -477,8 +496,8 @@ CLOCK_STATE_CSS = """
   .countdown.frozen { opacity:.68; }
   .pill.paused { color:$warn; border-color:$warn_border; background:$warn_soft; }
   .pill.paused i {
-    width:16px; height:18px; border-radius:0;
-    background:linear-gradient(90deg,$warn 0 36%,transparent 36% 64%,$warn 64% 100%);
+    width:22px; height:28px; border-radius:0;
+    background:linear-gradient(90deg,$warn 0 32%,transparent 32% 68%,$warn 68% 100%);
   }
   .bar.frozen { opacity:.5; }
   .bar.frozen .fill::after { display:none; }

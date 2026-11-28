@@ -112,6 +112,11 @@ private:
     void drawMain(QPainter &painter);
     void drawSchedule(QPainter &painter);
 
+    // 日程行左侧的状态标记：done 画对勾、now 画实心圆、todo 画空心圆。
+    // 一律用几何图形绘制，不依赖任何字体里的符号字符。
+    void drawScheduleMark(QPainter &painter, const QString &state,
+                          double cx, double cy, const QColor &color) const;
+
     const theme::Palette *m_theme;   // 当前配色
     QString m_themeKey;              // light / dark / green / black / blue
     scheduler::DisplayData m_data;   // 当前这一秒要画的内容
